@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-iso3166-bgd
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.bgdmarketentrycompliance.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-iso3166-bgd")
+  (:iri-base "https://itonami.cloud/ns/bgd-market-entry-compliance#")
+
+  (class :bgd-market-entry-compliance/MarketEntryEntity
+    (:extends [:kotoba/Resource])
+    (:implements [:bgd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bgd-market-entry-compliance/entityId)
+    (:required [:bgd-market-entry-compliance/entityId :bgd-market-entry-compliance/legalName :bgd-market-entry-compliance/tradeName :bgd-market-entry-compliance/registrationNumber :bgd-market-entry-compliance/tinNumber :bgd-market-entry-compliance/incorporationDate :bgd-market-entry-compliance/isForeignEntity])
+    (:invariant "An entity may only hold an active ProcurementRegistryEntry if all mandatory StatutoryObligations have complianceStatus of 'compliant'.")
+    (:meaning "governor"))
+
+  (class :bgd-market-entry-compliance/StatutoryObligation
+    (:extends [:kotoba/Resource])
+    (:implements [:bgd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bgd-market-entry-compliance/obligationId)
+    (:required [:bgd-market-entry-compliance/obligationId :bgd-market-entry-compliance/statuteReference :bgd-market-entry-compliance/regulatoryAuthority :bgd-market-entry-compliance/complianceStatus :bgd-market-entry-compliance/filingDeadline :bgd-market-entry-compliance/lastVerifiedAt :bgd-market-entry-compliance/isMandatory :bgd-market-entry-compliance/entityId])
+    (:invariant "Every StatutoryObligation must reference exactly one NationalStatute that is currently in force (isInForce = true).")
+    (:meaning "invariant"))
+
+  (class :bgd-market-entry-compliance/ProcurementRegistryEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:bgd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bgd-market-entry-compliance/registryEntryId)
+    (:required [:bgd-market-entry-compliance/registryEntryId :bgd-market-entry-compliance/listingStatus :bgd-market-entry-compliance/eligibilityCategory :bgd-market-entry-compliance/validFrom :bgd-market-entry-compliance/validUntil :bgd-market-entry-compliance/bidCapacityBdt :bgd-market-entry-compliance/isBlacklisted :bgd-market-entry-compliance/entityId])
+    (:invariant "A ComplianceAuditRecord, once created, must never be modified or deleted; corrections are appended as new audit records.")
+    (:meaning "invariant"))
+
+  (class :bgd-market-entry-compliance/ComplianceAuditRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:bgd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bgd-market-entry-compliance/auditRecordId)
+    (:required [:bgd-market-entry-compliance/auditRecordId :bgd-market-entry-compliance/auditTimestamp :bgd-market-entry-compliance/auditOutcome :bgd-market-entry-compliance/evidenceHash :bgd-market-entry-compliance/auditorId :bgd-market-entry-compliance/notes :bgd-market-entry-compliance/obligationId])
+    (:invariant "MarketEntryPhase transitions for an entity must follow strictly increasing phaseOrder; no phase may be re-entered after exit.")
+    (:meaning "invariant"))
+
+  (class :bgd-market-entry-compliance/NationalStatute
+    (:extends [:kotoba/Resource])
+    (:implements [:bgd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bgd-market-entry-compliance/statuteId)
+    (:required [:bgd-market-entry-compliance/statuteId :bgd-market-entry-compliance/shortTitle :bgd-market-entry-compliance/actNumber :bgd-market-entry-compliance/enactmentYear :bgd-market-entry-compliance/amendmentCount :bgd-market-entry-compliance/isInForce :bgd-market-entry-compliance/primaryRegulator :bgd-market-entry-compliance/obligationId])
+    (:invariant "An entity with tinNumber matching the 'tin-unverified' flag pattern must not have any active ProcurementRegistryEntry.")
+    (:meaning "governor"))
+
+  (class :bgd-market-entry-compliance/MarketEntryPhase
+    (:extends [:kotoba/Resource])
+    (:implements [:bgd-market-entry-compliance/DomainGovernedArtifact])
+    (:primary-key :bgd-market-entry-compliance/phaseId)
+    (:required [:bgd-market-entry-compliance/phaseId :bgd-market-entry-compliance/phaseName :bgd-market-entry-compliance/phaseOrder :bgd-market-entry-compliance/isTerminal :bgd-market-entry-compliance/enteredAt :bgd-market-entry-compliance/exitedAt :bgd-market-entry-compliance/entityId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A phase in the market-entry lifecycle for an entity, from initial registration through active procurement participation."))
+
+  (relation :bgd-market-entry-compliance/entityHasStatutoryObligation
+    (:from :bgd-market-entry-compliance/MarketEntryEntity)
+    (:to :bgd-market-entry-compliance/StatutoryObligation)
+    (:foreign-key :bgd-market-entry-compliance/entityId))
+
+  (relation :bgd-market-entry-compliance/entityHasRegistryEntry
+    (:from :bgd-market-entry-compliance/MarketEntryEntity)
+    (:to :bgd-market-entry-compliance/ProcurementRegistryEntry)
+    (:foreign-key :bgd-market-entry-compliance/entityId))
+
+  (relation :bgd-market-entry-compliance/statutoryObligationReferencesStatute
+    (:from :bgd-market-entry-compliance/StatutoryObligation)
+    (:to :bgd-market-entry-compliance/NationalStatute)
+    (:foreign-key :bgd-market-entry-compliance/obligationId))
+
+  (relation :bgd-market-entry-compliance/statutoryObligationHasAuditRecord
+    (:from :bgd-market-entry-compliance/StatutoryObligation)
+    (:to :bgd-market-entry-compliance/ComplianceAuditRecord)
+    (:foreign-key :bgd-market-entry-compliance/obligationId))
+
+  (relation :bgd-market-entry-compliance/entityHasMarketEntryPhase
+    (:from :bgd-market-entry-compliance/MarketEntryEntity)
+    (:to :bgd-market-entry-compliance/MarketEntryPhase)
+    (:foreign-key :bgd-market-entry-compliance/entityId))
+
+  (action :bgd-market-entry-compliance/register-market-entry-entity
+    (:target :bgd-market-entry-compliance/MarketEntryEntity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new market-entry entity record with initial RJSC registration data and TIN verification status."))
+
+  (action :bgd-market-entry-compliance/verify-statutory-compliance
+    (:target :bgd-market-entry-compliance/ComplianceAuditRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a compliance verification audit against a statutory obligation, producing an immutable audit trail."))
+
+  (action :bgd-market-entry-compliance/update-registry-listing-status
+    (:target :bgd-market-entry-compliance/ProcurementRegistryEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Transition the e-GP registry listing status of an entity (activate, suspend, expire, or blacklist)."))
+
+  (action :bgd-market-entry-compliance/advance-market-entry-phase
+    (:target :bgd-market-entry-compliance/MarketEntryPhase)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record the transition of an entity to the next phase in the market-entry lifecycle."))
+
+  (action :bgd-market-entry-compliance/catalog-national-statute
+    (:target :bgd-market-entry-compliance/NationalStatute)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Add or update a national statute reference in the compliance statute catalog."))
+
+)
