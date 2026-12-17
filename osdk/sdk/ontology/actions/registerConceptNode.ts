@@ -8,32 +8,32 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace verifyStatutoryCompliance {
+export namespace registerConceptNode {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    auditorId: {
-      displayName: 'AuditorId';
+    canonicalLabel: {
+      displayName: 'CanonicalLabel';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    auditOutcome: {
-      displayName: 'AuditOutcome';
+    classificationCode: {
+      displayName: 'ClassificationCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    auditRecordId: {
-      displayName: 'AuditRecordId';
+    conceptNodeId: {
+      displayName: 'ConceptNodeId';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    auditTimestamp: {
-      displayName: 'AuditTimestamp';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,12 +47,6 @@ export namespace verifyStatutoryCompliance {
       nullable: false;
       type: 'boolean';
     };
-    evidenceHash: {
-      displayName: 'EvidenceHash';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -65,14 +59,32 @@ export namespace verifyStatutoryCompliance {
       nullable: false;
       type: 'string';
     };
-    notes: {
-      displayName: 'Notes';
+    hierarchyDepth: {
+      displayName: 'HierarchyDepth';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    obligationId: {
-      displayName: 'ObligationId';
+    parentConceptCode: {
+      displayName: 'ParentConceptCode';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -92,30 +104,34 @@ export namespace verifyStatutoryCompliance {
   };
 
   /**
-   * Record a compliance verification audit against a statutory obligation, producing an immutable audit trail.
+   * Deterministically register a ISO3166-BGD concept node from the official codebook.
    */
   export interface Params {
-    readonly auditorId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalLabel: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditOutcome: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly auditRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly classificationCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly auditTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly conceptNodeId: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly evidenceHash: ActionParam.PrimitiveType<'string'>;
-
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly notes?: ActionParam.PrimitiveType<'string'> | null;
+    readonly hierarchyDepth: ActionParam.PrimitiveType<'integer'>;
 
-    readonly obligationId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly parentConceptCode?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly schemeEntryId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -125,69 +141,71 @@ export namespace verifyStatutoryCompliance {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a compliance verification audit against a statutory obligation, producing an immutable audit trail.
+     * Deterministically register a ISO3166-BGD concept node from the official codebook.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: verifyStatutoryCompliance.Params,
+      args: registerConceptNode.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<verifyStatutoryCompliance.Params>,
+      args: ReadonlyArray<registerConceptNode.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Record a compliance verification audit against a statutory obligation, producing an immutable audit trail.
+ * Deterministically register a ISO3166-BGD concept node from the official codebook.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} [auditorId]
- * @param {ActionParam.PrimitiveType<"string">} auditOutcome
- * @param {ActionParam.PrimitiveType<"string">} auditRecordId
- * @param {ActionParam.PrimitiveType<"timestamp">} auditTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} canonicalLabel
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} classificationCode
+ * @param {ActionParam.PrimitiveType<"string">} conceptNodeId
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"string">} evidenceHash
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [notes]
- * @param {ActionParam.PrimitiveType<"string">} [obligationId]
+ * @param {ActionParam.PrimitiveType<"integer">} hierarchyDepth
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [parentConceptCode]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [schemeEntryId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
-export interface verifyStatutoryCompliance extends ActionDefinition<verifyStatutoryCompliance.Signatures> {
+export interface registerConceptNode extends ActionDefinition<registerConceptNode.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'verifyStatutoryCompliance';
-    description: 'Record a compliance verification audit against a statutory obligation, producing an immutable audit trail.';
-    displayName: 'Verify Statutory Compliance';
+    apiName: 'registerConceptNode';
+    description: 'Deterministically register a ISO3166-BGD concept node from the official codebook.';
+    displayName: 'Register Concept Node';
     modifiedEntities: {
-      ComplianceAuditRecord: {
+      Iso3166BgdConceptNode: {
         created: true;
         modified: false;
       };
     };
-    parameters: verifyStatutoryCompliance.ParamsDefinition;
-    rid: 'ri.action.verify-statutory-compliance';
+    parameters: registerConceptNode.ParamsDefinition;
+    rid: 'ri.action.register-concept-node';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'verify-statutory-compliance';
+    unsanitizedApiName: 'register-concept-node';
 
-    signatures: verifyStatutoryCompliance.Signatures;
+    signatures: registerConceptNode.Signatures;
   };
-  apiName: 'verifyStatutoryCompliance';
+  apiName: 'registerConceptNode';
   type: 'action';
-  unsanitizedApiName: 'verify-statutory-compliance';
+  unsanitizedApiName: 'register-concept-node';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const verifyStatutoryCompliance: verifyStatutoryCompliance = {
-  apiName: 'verifyStatutoryCompliance',
+export const registerConceptNode: registerConceptNode = {
+  apiName: 'registerConceptNode',
   type: 'action',
-  unsanitizedApiName: 'verify-statutory-compliance',
+  unsanitizedApiName: 'register-concept-node',
   osdkMetadata: $osdkMetadata,
 };

@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { StatutoryObligation } from './StatutoryObligation.js';
+import type { Iso3166BgdConceptNode } from './Iso3166BgdConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace NationalStatute {
+export namespace Iso3166BgdCrosswalkEdge {
   export type PropertyKeys =
-    | 'actNumber'
-    | 'amendmentCount'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
-    | 'enactmentYear'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isInForce'
-    | 'obligationId'
-    | 'primaryRegulator'
-    | 'shortTitle'
-    | 'statuteId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly obligation: $SingleLinkAccessor<StatutoryObligation>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166BgdConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentCount'
+     *   display name: 'ConceptNodeId'
      */
-    readonly amendmentCount: $PropType['integer'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,15 @@ export namespace NationalStatute {
     /**
      *   property status: active
      *
-     *   display name: 'EgressPermitted'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly egressPermitted: $PropType['boolean'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'EnactmentYear'
+     *   display name: 'EgressPermitted'
      */
-    readonly enactmentYear: $PropType['integer'] | undefined;
+    readonly egressPermitted: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
@@ -82,33 +82,33 @@ export namespace NationalStatute {
     /**
      *   property status: active
      *
-     *   display name: 'IsInForce'
+     *   display name: 'MappingRelation'
      */
-    readonly isInForce: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ObligationId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly obligationId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PrimaryRegulator'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly primaryRegulator: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShortTitle'
+     *   display name: 'TargetConceptCode'
      */
-    readonly shortTitle: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly statuteId: $PropType['string'];
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace NationalStatute {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<NationalStatute, NationalStatute.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166BgdCrosswalkEdge, Iso3166BgdCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NationalStatute.Props = keyof NationalStatute.Props,
-  > = $Osdk.Instance<NationalStatute, OPTIONS, K>;
+    K extends keyof Iso3166BgdCrosswalkEdge.Props = keyof Iso3166BgdCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166BgdCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof NationalStatute.Props = keyof NationalStatute.Props,
+    K extends keyof Iso3166BgdCrosswalkEdge.Props = keyof Iso3166BgdCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface NationalStatute extends $ObjectTypeDefinition {
+export interface Iso3166BgdCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'NationalStatute';
-  primaryKeyApiName: 'statuteId';
+  apiName: 'Iso3166BgdCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: NationalStatute.ObjectSet;
-    props: NationalStatute.Props;
-    linksType: NationalStatute.Links;
-    strictProps: NationalStatute.StrictProps;
-    requiredProps: 'statuteId';
-    apiName: 'NationalStatute';
-    description: 'A reference record for a national statute relevant to market-entry compliance in Bangladesh, maintained in the statute catalog.';
-    displayName: 'National Statute';
+    objectSet: Iso3166BgdCrosswalkEdge.ObjectSet;
+    props: Iso3166BgdCrosswalkEdge.Props;
+    linksType: Iso3166BgdCrosswalkEdge.Links;
+    strictProps: Iso3166BgdCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166BgdCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-BGD concepts to external registries.';
+    displayName: 'ISO3166-BGD Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,30 @@ export interface NationalStatute extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      obligation: $ObjectMetadata.Link<StatutoryObligation, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166BgdConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      actNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentCount'
+       *   display name: 'ConceptNodeId'
        */
-      amendmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +193,15 @@ export interface NationalStatute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EgressPermitted'
+       *   display name: 'CrosswalkEdgeId'
        */
-      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'EnactmentYear'
+       *   display name: 'EgressPermitted'
        */
-      enactmentYear: $PropertyDef<'integer', 'nullable', 'single'>;
+      egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +217,33 @@ export interface NationalStatute extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsInForce'
+       *   display name: 'MappingRelation'
        */
-      isInForce: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ObligationId'
+       *   display name: 'OntologyVerificationState'
        */
-      obligationId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PrimaryRegulator'
+       *   display name: 'RepositoryAnchorId'
        */
-      primaryRegulator: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShortTitle'
+       *   display name: 'TargetConceptCode'
        */
-      shortTitle: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteId'
+       *   display name: 'TargetSchemeCode'
        */
-      statuteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface NationalStatute extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.NationalStatute';
+    rid: 'ri.Iso3166BgdCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'statuteId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const NationalStatute = {
+export const Iso3166BgdCrosswalkEdge = {
   type: 'object',
-  apiName: 'NationalStatute',
+  apiName: 'Iso3166BgdCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.NationalStatute',
+    rid: 'ri.Iso3166BgdCrosswalkEdge',
   },
-} satisfies NationalStatute & { internalDoNotUseMetadata: { rid: string } } as NationalStatute;
+} satisfies Iso3166BgdCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166BgdCrosswalkEdge;
